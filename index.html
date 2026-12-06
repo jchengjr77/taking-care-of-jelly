@@ -1,0 +1,411 @@
+<title>Jelly Beans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+  :root {
+    --ground:       #FBF9F5;
+    --surface:      #F4EFE6;
+    --ink:          #232021;
+    --ink-soft:     #6E645F;
+    --rule:         #E4DCD0;
+    --accent:       #B5752A;
+    --urgent:       #9E3B2E;
+    --urgent-bg:    #FAF0ED;
+    --urgent-rule:  #E8CFC8;
+
+    --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --body:    "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:       #1A1817;
+      --surface:      #242120;
+      --ink:          #EDE7DF;
+      --ink-soft:     #A49A92;
+      --rule:         #363230;
+      --accent:       #D9A05B;
+      --urgent:       #E0897A;
+      --urgent-bg:    #2B211F;
+      --urgent-rule:  #4A3733;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:       #1A1817;
+    --surface:      #242120;
+    --ink:          #EDE7DF;
+    --ink-soft:     #A49A92;
+    --rule:         #363230;
+    --accent:       #D9A05B;
+    --urgent:       #E0897A;
+    --urgent-bg:    #2B211F;
+    --urgent-rule:  #4A3733;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 38rem;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 7vw, 4.5rem) clamp(1.25rem, 5vw, 2rem) 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .masthead h1 {
+    font-family: var(--display);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: clamp(2.25rem, 8vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .standfirst {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+    max-width: 30rem;
+  }
+
+  .vitals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin: 0.75rem 0 0;
+    padding: 0.85rem 0 0;
+    border-top: 1px solid var(--rule);
+    list-style: none;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+  }
+
+  .vitals div { display: flex; gap: 0.4rem; }
+
+  .vitals dt {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .vitals dd { margin: 0; }
+
+  /* ---------- sections ---------- */
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  section > h2 {
+    font-family: var(--body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin: 0;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  section p { margin: 0; }
+
+  section p + p { margin-top: 0.75rem; }
+
+  /* ---------- schedule ---------- */
+
+  .schedule {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1rem 1.25rem;
+    margin: 0;
+  }
+
+  .schedule dt {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    padding-top: 0.1rem;
+    color: var(--ink);
+  }
+
+  .schedule dd { margin: 0; }
+
+  .schedule .what {
+    font-weight: 600;
+    display: block;
+  }
+
+  .schedule .detail {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 0.9688rem;
+  }
+
+  @media (max-width: 26rem) {
+    .schedule { grid-template-columns: 1fr; gap: 0.3rem; }
+    .schedule dd { margin-bottom: 0.85rem; }
+    .schedule dt { color: var(--accent); }
+  }
+
+  /* ---------- plain lists ---------- */
+
+  .notes {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .notes li { padding-left: 0.2rem; }
+
+  .notes strong { font-weight: 600; }
+
+  /* ---------- contacts ---------- */
+
+  .contacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+  }
+
+  .contact dt {
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.2rem;
+  }
+
+  .contact dd {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact .name { font-weight: 600; }
+
+  a {
+    color: inherit;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  a:hover { text-decoration-color: currentColor; }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .tel {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ---------- emergency ---------- */
+
+  .emergency {
+    background: var(--urgent-bg);
+    border-top: 2px solid var(--urgent);
+    border-bottom: 1px solid var(--urgent-rule);
+    padding: 1.5rem clamp(1.1rem, 4vw, 1.5rem);
+    gap: 1.1rem;
+  }
+
+  .emergency > h2 {
+    color: var(--urgent);
+    border-bottom-color: var(--urgent-rule);
+  }
+
+  .emergency .tel { font-weight: 600; }
+
+  /* ---------- footer ---------- */
+
+  .updated {
+    margin: 0;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  /* Placeholders for the owner to fill in. Delete .fill once replaced. */
+  .fill {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border-bottom: 1px dashed var(--accent);
+    padding: 0 0.2em;
+  }
+</style>
+
+<main class="page">
+
+  <header class="masthead">
+    <h1>Looking after Jelly</h1>
+    <p class="standfirst">Everything you need for the day, on one page. If something seems off and you can&rsquo;t reach me, skip to the bottom.</p>
+    <dl class="vitals">
+      <div><dt>Breed</dt> <dd class="fill">mini goldendoodle</dd></div>
+      <div><dt>Age</dt> <dd class="fill">4</dd></div>
+      <div><dt>Weight</dt> <dd class="fill">22 lb</dd></div>
+      <div><dt>Spayed</dt> <dd class="fill">yes</dd></div>
+    </dl>
+  </header>
+
+  <section>
+    <h2>The day</h2>
+    <dl class="schedule">
+      <dt>7:30 am</dt>
+      <dd>
+        <span class="what">Breakfast</span>
+        <span class="detail"><span class="fill">3/4 cup dry food</span> &mdash; scoop is in the bin by the back door.</span>
+      </dd>
+
+      <dt>8:00 am</dt>
+      <dd>
+        <span class="what">Morning walk</span>
+        <span class="detail"><span class="fill">20&ndash;30 min</span>. Leash and bags hang by the front door.</span>
+      </dd>
+
+      <dt>1:00 pm</dt>
+      <dd>
+        <span class="what">Yard break</span>
+        <span class="detail">Quick out-and-back is fine. She&rsquo;ll ask.</span>
+      </dd>
+
+      <dt>5:30 pm</dt>
+      <dd>
+        <span class="what">Dinner</span>
+        <span class="detail">Same amount as breakfast.</span>
+      </dd>
+
+      <dt>8:00 pm</dt>
+      <dd>
+        <span class="what">Evening walk</span>
+        <span class="detail">Last outing of the night.</span>
+      </dd>
+
+      <dt>10:00 pm</dt>
+      <dd>
+        <span class="what">Bed</span>
+        <span class="detail"><span class="fill">Crate in the living room, door left open.</span></span>
+      </dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Food &amp; water</h2>
+    <p>Food lives <span class="fill">in the sealed bin in the pantry</span>. Two meals a day, <span class="fill">3/4 cup</span> each, no need to measure precisely.</p>
+    <p>Water bowl is <span class="fill">in the kitchen</span> &mdash; top it off whenever you walk past.</p>
+    <p><strong>Please don&rsquo;t give her:</strong> <span class="fill">table scraps, rawhide, anything with onion or grapes</span>. She is relentless about this and will convince you she is starving. She is not.</p>
+  </section>
+
+  <section>
+    <h2>Walks</h2>
+    <p>She walks well on leash but <span class="fill">pulls toward other dogs</span>. <span class="fill">Harness is better than the collar for walks &mdash; it&rsquo;s on the hook by the door.</span></p>
+    <p><span class="fill">Favorite route: left out the door, loop around the park, back up the hill. About 25 minutes.</span></p>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <ul class="notes">
+      <li><strong>Thunder and fireworks</strong> &mdash; <span class="fill">she hides under the bed. Leave her there, she comes out on her own.</span></li>
+      <li><strong>Doorbell</strong> &mdash; <span class="fill">lots of barking, no aggression. She settles in a minute.</span></li>
+      <li><strong>Alone time</strong> &mdash; <span class="fill">fine for up to about 5 hours.</span></li>
+      <li><strong>Off-limits</strong> &mdash; <span class="fill">upstairs bedrooms, the trash cabinet.</span></li>
+      <li><strong>She loves</strong> &mdash; <span class="fill">belly rubs, the squeaky green frog, sitting on feet.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Medication</h2>
+    <p><span class="fill">None daily. Monthly flea and tick chew on the 1st &mdash; already handled if you&rsquo;re here mid-month.</span></p>
+  </section>
+
+  <section>
+    <h2>House</h2>
+    <ul class="notes">
+      <li><strong>Wifi</strong> &mdash; <span class="fill">network name / password</span></li>
+      <li><strong>Thermostat</strong> &mdash; <span class="fill">leave it where it is</span></li>
+      <li><strong>Trash</strong> &mdash; <span class="fill">bins go out Tuesday night</span></li>
+      <li><strong>Spare key</strong> &mdash; <span class="fill">where it lives</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Reaching me</h2>
+    <dl class="contacts">
+      <div class="contact">
+        <dt>Owner</dt>
+        <dd>
+          <span class="name fill">Your name</span>
+          <a class="tel fill" href="tel:+15555550100">(555) 555&ndash;0100</a>
+          <a class="fill" href="mailto:you@example.com">you@example.com</a>
+        </dd>
+      </div>
+      <div class="contact">
+        <dt>Backup contact</dt>
+        <dd>
+          <span class="name fill">Name &amp; relationship</span>
+          <a class="tel fill" href="tel:+15555550101">(555) 555&ndash;0101</a>
+          <span class="detail fill">Has a key</span>
+        </dd>
+      </div>
+    </dl>
+    <p>Text is faster than a call. <span class="fill">If I don&rsquo;t answer within an hour, try the backup contact.</span></p>
+  </section>
+
+  <section class="emergency">
+    <h2>If something goes wrong</h2>
+    <dl class="contacts">
+      <div class="contact">
+        <dt>Regular vet</dt>
+        <dd>
+          <span class="name fill">Clinic name</span>
+          <a class="tel fill" href="tel:+15555550102">(555) 555&ndash;0102</a>
+          <span class="detail fill">Address &middot; open weekdays 8&ndash;6</span>
+        </dd>
+      </div>
+      <div class="contact">
+        <dt>24-hour emergency</dt>
+        <dd>
+          <span class="name fill">Emergency hospital name</span>
+          <a class="tel fill" href="tel:+15555550103">(555) 555&ndash;0103</a>
+          <span class="detail fill">Address &middot; always open</span>
+        </dd>
+      </div>
+    </dl>
+    <p>Jelly is covered for treatment at <span class="fill">both clinics under my name</span>. <strong>Go first, call me on the way</strong> &mdash; don&rsquo;t wait to reach me if she&rsquo;s hurt or in distress.</p>
+    <p>Pet poison helpline: <a class="tel" href="tel:+18884264435">(888) 426&ndash;4435</a> <span class="detail">&mdash; ASPCA, 24/7, charges a consultation fee.</span></p>
+  </section>
+
+  <p class="updated">Last updated <span class="fill">December 2026</span>. Thank you for taking care of her.</p>
+
+</main>

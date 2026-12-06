@@ -1,4 +1,4 @@
-# Jelly Beans
+# Taking Care of Jelly
 
 A one-page care guide for Jelly's dogsitters. Single static HTML file, no build step.
 
@@ -27,7 +27,7 @@ To preview, just double-click `index.html` — it opens in your browser.
 
 Free, and the URL stays stable. You need a GitHub account.
 
-1. Create a new **public** repository on GitHub named `jelly-beans`.
+1. Create a new **public** repository on GitHub named `taking-care-of-jelly`.
    (Pages is free on private repos only with a paid plan, so public is simplest.
    Don't put anything in here you wouldn't want a stranger to read — see below.)
 
@@ -38,7 +38,7 @@ Free, and the URL stays stable. You need a GitHub account.
    git add .
    git commit -m "Jelly's care guide"
    git branch -M main
-   git remote add origin https://github.com/<your-username>/jelly-beans.git
+   git remote add origin https://github.com/<your-username>/taking-care-of-jelly.git
    git push -u origin main
    ```
 
@@ -46,7 +46,7 @@ Free, and the URL stays stable. You need a GitHub account.
    `main` / `root`, save.
 
 4. A minute later it's live at
-   `https://<your-username>.github.io/jelly-beans/`
+   `https://<your-username>.github.io/taking-care-of-jelly/`
 
 To update it afterward, edit `index.html` and run:
 
